@@ -5,6 +5,7 @@ from rag_assistant.database.schema import (
 
 def main() -> None:
     initialize_database()
+    
 
     print(
         "Database initialised successfully."

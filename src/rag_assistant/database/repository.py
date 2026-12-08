@@ -144,3 +144,78 @@ def search_chunks(
         )
         for row in rows
     ]
+
+def search_chunks_fts(
+    query: str,
+    top_k: int = 10,
+) -> list[SearchResult]:
+    """Retrieve chunks using PostgreSQL full-text search."""
+
+    if top_k <= 0:
+        raise ValueError(
+            "top_k must be greater than zero."
+        )
+
+    if not query.strip():
+        raise ValueError(
+            "Query cannot be empty."
+        )
+
+    with get_connection() as connection:
+        rows = connection.execute(
+            """
+            WITH search_query AS (
+                SELECT plainto_tsquery(
+                    'english',
+                    %s
+                ) AS query
+            )
+
+            SELECT
+                c.chunk_id,
+                c.document_id,
+                d.source_name,
+                c.page_number,
+                c.chunk_index,
+                c.text,
+
+                ts_rank_cd(
+                    c.search_vector,
+                    search_query.query
+                ) AS rank_score
+
+            FROM document_chunks AS c
+
+            JOIN documents AS d
+                ON d.document_id = c.document_id
+
+            CROSS JOIN search_query
+
+            WHERE
+                c.search_vector
+                @@ search_query.query
+
+            ORDER BY rank_score DESC
+
+            LIMIT %s
+            """,
+            (
+                query,
+                top_k,
+            ),
+        ).fetchall()
+
+    return [
+        SearchResult(
+            chunk=DocumentChunk(
+                chunk_id=row[0],
+                document_id=row[1],
+                source_name=row[2],
+                page_number=row[3],
+                chunk_index=row[4],
+                text=row[5],
+            ),
+            score=float(row[6]),
+        )
+        for row in rows
+    ]

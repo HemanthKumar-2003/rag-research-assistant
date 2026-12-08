@@ -68,3 +68,30 @@ def initialize_database() -> None:
             )
             """
         )
+
+        connection.execute(
+            """
+            ALTER TABLE document_chunks
+
+            ADD COLUMN IF NOT EXISTS
+                search_vector tsvector
+
+            GENERATED ALWAYS AS (
+                to_tsvector(
+                    'english',
+                    COALESCE(text, '')
+                )
+            ) STORED
+            """
+        )
+
+        connection.execute(
+            """
+            CREATE INDEX IF NOT EXISTS
+                idx_document_chunks_search_vector
+
+            ON document_chunks
+
+            USING gin(search_vector)
+            """
+        )
