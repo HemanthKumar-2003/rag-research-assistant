@@ -13,9 +13,7 @@ from rag_assistant.ingestion import extract_pdf_pages
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Run semantic search over a PDF."
-    )
+    parser = argparse.ArgumentParser(description="Run semantic search over a PDF.")
 
     parser.add_argument(
         "pdf_path",
@@ -37,9 +35,7 @@ def main() -> None:
 
     print("Extracting PDF...")
 
-    pages = extract_pdf_pages(
-        args.pdf_path
-    )
+    pages = extract_pdf_pages(args.pdf_path)
 
     print("Chunking document...")
 
@@ -51,24 +47,17 @@ def main() -> None:
         ),
     )
 
-    print(
-        f"Created {len(chunks)} chunks."
-    )
+    print(f"Created {len(chunks)} chunks.")
 
     print("Loading embedding model...")
 
     embedder = TextEmbedder()
 
-    print(
-        f"Embedding dimension: "
-        f"{embedder.dimension}"
-    )
+    print(f"Embedding dimension: {embedder.dimension}")
 
     print("Creating embeddings...")
 
-    embedded_chunks = embedder.embed_chunks(
-        chunks
-    )
+    embedded_chunks = embedder.embed_chunks(chunks)
 
     print("Searching...")
 
@@ -87,10 +76,7 @@ def main() -> None:
     ):
         print("=" * 80)
 
-        print(
-            f"Rank: {rank} | "
-            f"Score: {result.score:.4f}"
-        )
+        print(f"Rank: {rank} | Score: {result.score:.4f}")
 
         print(
             f"Source: {result.chunk.source_name} | "

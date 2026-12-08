@@ -16,3 +16,19 @@ class HybridSearchResult:
 
     dense_score: float | None
     sparse_score: float | None
+
+
+@dataclass(frozen=True, slots=True)
+class RerankedSearchResult:
+    """A hybrid search result scored by a cross-encoder."""
+
+    hybrid_result: HybridSearchResult
+    rerank_score: float
+    original_rank: int
+    rerank_rank: int
+
+    @property
+    def chunk(self) -> DocumentChunk:
+        """Return the original document chunk."""
+
+        return self.hybrid_result.chunk

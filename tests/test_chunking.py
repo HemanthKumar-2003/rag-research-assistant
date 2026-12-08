@@ -15,9 +15,7 @@ def make_page(text: str) -> DocumentPage:
 
 
 def test_chunk_pages_preserves_metadata() -> None:
-    page = make_page(
-        "Deep learning is useful for image classification."
-    )
+    page = make_page("Deep learning is useful for image classification.")
 
     chunks = chunk_pages([page])
 
@@ -29,10 +27,7 @@ def test_chunk_pages_preserves_metadata() -> None:
 
 
 def test_chunks_respect_maximum_size() -> None:
-    text = " ".join(
-        f"Sentence {index} contains useful information."
-        for index in range(100)
-    )
+    text = " ".join(f"Sentence {index} contains useful information." for index in range(100))
 
     page = make_page(text)
 
@@ -48,10 +43,7 @@ def test_chunks_respect_maximum_size() -> None:
 
     assert len(chunks) > 1
 
-    assert all(
-        len(chunk.text) <= config.max_chars
-        for chunk in chunks
-    )
+    assert all(len(chunk.text) <= config.max_chars for chunk in chunks)
 
 
 def test_empty_pages_are_skipped() -> None:
@@ -63,24 +55,16 @@ def test_empty_pages_are_skipped() -> None:
 
 
 def test_chunk_ids_are_deterministic() -> None:
-    page = make_page(
-        "Transformers use attention mechanisms."
-    )
+    page = make_page("Transformers use attention mechanisms.")
 
     first_result = chunk_pages([page])
     second_result = chunk_pages([page])
 
-    assert (
-        first_result[0].chunk_id
-        == second_result[0].chunk_id
-    )
+    assert first_result[0].chunk_id == second_result[0].chunk_id
 
 
 def test_chunk_indices_are_sequential() -> None:
-    text = " ".join(
-        f"This is sentence number {index}."
-        for index in range(100)
-    )
+    text = " ".join(f"This is sentence number {index}." for index in range(100))
 
     page = make_page(text)
 
@@ -92,9 +76,6 @@ def test_chunk_indices_are_sequential() -> None:
         ),
     )
 
-    indices = [
-        chunk.chunk_index
-        for chunk in chunks
-    ]
+    indices = [chunk.chunk_index for chunk in chunks]
 
     assert indices == list(range(len(chunks)))

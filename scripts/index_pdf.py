@@ -16,10 +16,7 @@ from rag_assistant.ingestion import extract_pdf_pages
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description=(
-            "Index a PDF into PostgreSQL "
-            "using vector embeddings."
-        )
+        description=("Index a PDF into PostgreSQL using vector embeddings.")
     )
 
     parser.add_argument(
@@ -33,13 +30,9 @@ def main() -> None:
     initialize_database()
 
     print("Extracting PDF...")
-    pages = extract_pdf_pages(
-        args.pdf_path
-    )
+    pages = extract_pdf_pages(args.pdf_path)
 
-    print(
-        f"Extracted {len(pages)} pages."
-    )
+    print(f"Extracted {len(pages)} pages.")
 
     print("Chunking document...")
 
@@ -51,9 +44,7 @@ def main() -> None:
         ),
     )
 
-    print(
-        f"Created {len(chunks)} chunks."
-    )
+    print(f"Created {len(chunks)} chunks.")
 
     print("Loading embedding model...")
 
@@ -61,9 +52,7 @@ def main() -> None:
 
     print("Generating embeddings...")
 
-    embedded_chunks = embedder.embed_chunks(
-        chunks
-    )
+    embedded_chunks = embedder.embed_chunks(chunks)
 
     document_id = pages[0].document_id
 
@@ -75,21 +64,13 @@ def main() -> None:
 
     print("Saving vectors to PostgreSQL...")
 
-    save_embedded_chunks(
-        embedded_chunks
-    )
+    save_embedded_chunks(embedded_chunks)
 
     print()
     print("Indexing complete.")
-    print(
-        f"Document: {pages[0].source_name}"
-    )
-    print(
-        f"Document ID: {document_id}"
-    )
-    print(
-        f"Stored chunks: {len(chunks)}"
-    )
+    print(f"Document: {pages[0].source_name}")
+    print(f"Document ID: {document_id}")
+    print(f"Stored chunks: {len(chunks)}")
 
 
 if __name__ == "__main__":

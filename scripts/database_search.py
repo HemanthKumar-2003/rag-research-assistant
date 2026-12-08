@@ -7,11 +7,7 @@ from rag_assistant.embeddings import TextEmbedder
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description=(
-            "Search indexed document chunks."
-        )
-    )
+    parser = argparse.ArgumentParser(description=("Search indexed document chunks."))
 
     parser.add_argument(
         "query",
@@ -32,9 +28,7 @@ def main() -> None:
 
     print("Embedding query...")
 
-    query_embedding = embedder.embed_texts(
-        [args.query]
-    )[0]
+    query_embedding = embedder.embed_texts([args.query])[0]
 
     print("Searching database...")
     print()
@@ -50,25 +44,15 @@ def main() -> None:
     ):
         print("=" * 80)
 
-        print(
-            f"Rank: {rank} | "
-            f"Similarity: {result.score:.4f}"
-        )
+        print(f"Rank: {rank} | Similarity: {result.score:.4f}")
 
-        print(
-            f"Source: {result.chunk.source_name} | "
-            f"Page: {result.chunk.page_number}"
-        )
+        print(f"Source: {result.chunk.source_name} | Page: {result.chunk.page_number}")
 
-        print(
-            f"Chunk: {result.chunk.chunk_index}"
-        )
+        print(f"Chunk: {result.chunk.chunk_index}")
 
         print("-" * 80)
 
-        print(
-            result.chunk.text
-        )
+        print(result.chunk.text)
 
         print()
 

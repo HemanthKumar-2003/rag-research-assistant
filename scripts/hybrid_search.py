@@ -5,12 +5,7 @@ from rag_assistant.retrieval import hybrid_search
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description=(
-            "Run hybrid dense and sparse "
-            "retrieval."
-        )
-    )
+    parser = argparse.ArgumentParser(description=("Run hybrid dense and sparse retrieval."))
 
     parser.add_argument(
         "query",
@@ -51,25 +46,11 @@ def main() -> None:
     ):
         print("=" * 80)
 
-        print(
-            f"Hybrid rank: {rank} | "
-            f"RRF score: "
-            f"{result.fused_score:.6f}"
-        )
+        print(f"Hybrid rank: {rank} | RRF score: {result.fused_score:.6f}")
 
-        print(
-            f"Dense rank: "
-            f"{result.dense_rank} | "
-            f"Dense score: "
-            f"{result.dense_score}"
-        )
+        print(f"Dense rank: {result.dense_rank} | Dense score: {result.dense_score}")
 
-        print(
-            f"Sparse rank: "
-            f"{result.sparse_rank} | "
-            f"Sparse score: "
-            f"{result.sparse_score}"
-        )
+        print(f"Sparse rank: {result.sparse_rank} | Sparse score: {result.sparse_score}")
 
         print(
             f"Source: "

@@ -24,23 +24,15 @@ def cosine_similarity(
     )
 
     if vector_a.shape != vector_b.shape:
-        raise ValueError(
-            "Vectors must have matching dimensions."
-        )
+        raise ValueError("Vectors must have matching dimensions.")
 
     norm_a = np.linalg.norm(vector_a)
     norm_b = np.linalg.norm(vector_b)
 
     if norm_a == 0 or norm_b == 0:
-        raise ValueError(
-            "Cosine similarity is undefined "
-            "for zero vectors."
-        )
+        raise ValueError("Cosine similarity is undefined for zero vectors.")
 
-    return float(
-        np.dot(vector_a, vector_b)
-        / (norm_a * norm_b)
-    )
+    return float(np.dot(vector_a, vector_b) / (norm_a * norm_b))
 
 
 def semantic_search(
@@ -52,21 +44,15 @@ def semantic_search(
     """Retrieve chunks most semantically similar to a query."""
 
     if top_k <= 0:
-        raise ValueError(
-            "top_k must be greater than zero."
-        )
+        raise ValueError("top_k must be greater than zero.")
 
     if not query.strip():
-        raise ValueError(
-            "Query cannot be empty."
-        )
+        raise ValueError("Query cannot be empty.")
 
     if not embedded_chunks:
         return []
 
-    query_embedding = embedder.embed_texts(
-        [query]
-    )[0]
+    query_embedding = embedder.embed_texts([query])[0]
 
     results = [
         SearchResult(

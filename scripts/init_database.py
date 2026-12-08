@@ -5,11 +5,8 @@ from rag_assistant.database.schema import (
 
 def main() -> None:
     initialize_database()
-    
 
-    print(
-        "Database initialised successfully."
-    )
+    print("Database initialised successfully.")
 
 
 if __name__ == "__main__":

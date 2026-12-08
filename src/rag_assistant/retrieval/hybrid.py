@@ -26,6 +26,7 @@ class _FusionState:
     dense_score: float | None = None
     sparse_score: float | None = None
 
+
 def reciprocal_rank_fusion(
     dense_results: list[SearchResult],
     sparse_results: list[SearchResult],
@@ -35,14 +36,10 @@ def reciprocal_rank_fusion(
     """Combine dense and sparse rankings using RRF."""
 
     if top_k <= 0:
-        raise ValueError(
-            "top_k must be greater than zero."
-        )
+        raise ValueError("top_k must be greater than zero.")
 
     if rrf_k <= 0:
-        raise ValueError(
-            "rrf_k must be greater than zero."
-        )
+        raise ValueError("rrf_k must be greater than zero.")
 
     states: dict[str, _FusionState] = {}
 
@@ -54,17 +51,13 @@ def reciprocal_rank_fusion(
 
         state = states.setdefault(
             chunk_id,
-            _FusionState(
-                chunk=result.chunk
-            ),
+            _FusionState(chunk=result.chunk),
         )
 
         state.dense_rank = rank
         state.dense_score = result.score
 
-        state.fused_score += (
-            1.0 / (rrf_k + rank)
-        )
+        state.fused_score += 1.0 / (rrf_k + rank)
 
     for rank, result in enumerate(
         sparse_results,
@@ -74,17 +67,13 @@ def reciprocal_rank_fusion(
 
         state = states.setdefault(
             chunk_id,
-            _FusionState(
-                chunk=result.chunk
-            ),
+            _FusionState(chunk=result.chunk),
         )
 
         state.sparse_rank = rank
         state.sparse_score = result.score
 
-        state.fused_score += (
-            1.0 / (rrf_k + rank)
-        )
+        state.fused_score += 1.0 / (rrf_k + rank)
 
     ranked_states = sorted(
         states.values(),
@@ -104,6 +93,7 @@ def reciprocal_rank_fusion(
         for state in ranked_states[:top_k]
     ]
 
+
 def hybrid_search(
     query: str,
     embedder: TextEmbedder,
@@ -113,18 +103,12 @@ def hybrid_search(
     """Run dense and sparse retrieval and fuse the rankings."""
 
     if not query.strip():
-        raise ValueError(
-            "Query cannot be empty."
-        )
+        raise ValueError("Query cannot be empty.")
 
     if candidate_k < top_k:
-        raise ValueError(
-            "candidate_k must be at least top_k."
-        )
+        raise ValueError("candidate_k must be at least top_k.")
 
-    query_embedding = embedder.embed_texts(
-        [query]
-    )[0]
+    query_embedding = embedder.embed_texts([query])[0]
 
     dense_results = search_chunks(
         query_embedding=query_embedding,

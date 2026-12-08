@@ -21,10 +21,9 @@ class ChunkingConfig:
             raise ValueError("overlap_chars cannot be negative.")
 
         if self.overlap_chars >= self.max_chars:
-            raise ValueError(
-                "overlap_chars must be smaller than max_chars."
-            )
-        
+            raise ValueError("overlap_chars must be smaller than max_chars.")
+
+
 def _split_by_words(
     text: str,
     max_chars: int,
@@ -48,8 +47,7 @@ def _split_by_words(
                 current_length = 0
 
             pieces.extend(
-                word[index : index + max_chars]
-                for index in range(0, len(word), max_chars)
+                word[index : index + max_chars] for index in range(0, len(word), max_chars)
             )
             continue
 
@@ -70,6 +68,7 @@ def _split_by_words(
         pieces.append(" ".join(current))
 
     return pieces
+
 
 def _split_long_paragraph(
     paragraph: str,
@@ -120,6 +119,7 @@ def _split_long_paragraph(
 
     return pieces
 
+
 def _create_units(
     text: str,
     max_chars: int,
@@ -150,6 +150,7 @@ def _create_units(
 
     return units
 
+
 def _get_overlap_tail(
     text: str,
     overlap_chars: int,
@@ -170,6 +171,7 @@ def _get_overlap_tail(
         tail = tail[first_space + 1 :]
 
     return tail.strip()
+
 
 def _merge_units(
     units: list[str],
@@ -192,11 +194,7 @@ def _merge_units(
 
         chunks.append(current)
 
-        available_overlap = (
-            config.max_chars
-            - len(unit)
-            - 2
-        )
+        available_overlap = config.max_chars - len(unit) - 2
 
         overlap_size = min(
             config.overlap_chars,
@@ -218,6 +216,7 @@ def _merge_units(
 
     return chunks
 
+
 def _generate_chunk_id(
     document_id: str,
     page_number: int,
@@ -226,16 +225,9 @@ def _generate_chunk_id(
 ) -> str:
     """Generate a deterministic identifier for a chunk."""
 
-    payload = (
-        f"{document_id}:"
-        f"{page_number}:"
-        f"{chunk_index}:"
-        f"{text}"
-    )
+    payload = f"{document_id}:{page_number}:{chunk_index}:{text}"
 
-    return hashlib.sha256(
-        payload.encode("utf-8")
-    ).hexdigest()[:24]
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:24]
 
 
 def chunk_pages(

@@ -14,6 +14,7 @@ class EmbeddingConfig:
     model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
     batch_size: int = 32
 
+
 class TextEmbedder:
     """Create normalised embeddings for text and document chunks."""
 
@@ -23,20 +24,14 @@ class TextEmbedder:
     ) -> None:
         self.config = config or EmbeddingConfig()
 
-        self.model = SentenceTransformer(
-            self.config.model_name
-        )
+        self.model = SentenceTransformer(self.config.model_name)
 
     @property
     def dimension(self) -> int:
-        dimension = (
-            self.model.get_sentence_embedding_dimension()
-        )
+        dimension = self.model.get_sentence_embedding_dimension()
 
         if dimension is None:
-            raise RuntimeError(
-                "Unable to determine embedding dimension."
-            )
+            raise RuntimeError("Unable to determine embedding dimension.")
 
         return dimension
 
@@ -60,11 +55,7 @@ class TextEmbedder:
             dtype=np.float32,
         )
 
-        return [
-            tuple(float(value) for value in vector)
-            for vector in vectors
-        ]
-
+        return [tuple(float(value) for value in vector) for vector in vectors]
 
     def embed_chunks(
         self,
@@ -73,10 +64,7 @@ class TextEmbedder:
         if not chunks:
             return []
 
-        texts = [
-            chunk.text
-            for chunk in chunks
-        ]
+        texts = [chunk.text for chunk in chunks]
 
         embeddings = self.embed_texts(texts)
 

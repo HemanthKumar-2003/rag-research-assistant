@@ -11,12 +11,8 @@ EMBEDDING_DIMENSION = 384
 def initialize_database() -> None:
     """Create the pgvector extension and application tables."""
 
-    with psycopg.connect(
-        get_database_url()
-    ) as connection:
-        connection.execute(
-            "CREATE EXTENSION IF NOT EXISTS vector"
-        )
+    with psycopg.connect(get_database_url()) as connection:
+        connection.execute("CREATE EXTENSION IF NOT EXISTS vector")
 
         register_vector(connection)
 

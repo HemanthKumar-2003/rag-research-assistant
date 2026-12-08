@@ -39,6 +39,7 @@ def save_document(
             ),
         )
 
+
 def save_embedded_chunks(
     embedded_chunks: list[EmbeddedChunk],
 ) -> None:
@@ -87,6 +88,7 @@ def save_embedded_chunks(
                 ),
             )
 
+
 def search_chunks(
     query_embedding: tuple[float, ...],
     top_k: int = 5,
@@ -94,13 +96,9 @@ def search_chunks(
     """Retrieve chunks using cosine distance in PostgreSQL."""
 
     if top_k <= 0:
-        raise ValueError(
-            "top_k must be greater than zero."
-        )
+        raise ValueError("top_k must be greater than zero.")
 
-    query_vector = Vector(
-        list(query_embedding)
-    )
+    query_vector = Vector(list(query_embedding))
 
     with get_connection() as connection:
         rows = connection.execute(
@@ -145,6 +143,7 @@ def search_chunks(
         for row in rows
     ]
 
+
 def search_chunks_fts(
     query: str,
     top_k: int = 10,
@@ -152,14 +151,10 @@ def search_chunks_fts(
     """Retrieve chunks using PostgreSQL full-text search."""
 
     if top_k <= 0:
-        raise ValueError(
-            "top_k must be greater than zero."
-        )
+        raise ValueError("top_k must be greater than zero.")
 
     if not query.strip():
-        raise ValueError(
-            "Query cannot be empty."
-        )
+        raise ValueError("Query cannot be empty.")
 
     with get_connection() as connection:
         rows = connection.execute(

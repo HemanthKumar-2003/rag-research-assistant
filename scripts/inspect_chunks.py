@@ -10,9 +10,7 @@ from rag_assistant.ingestion import extract_pdf_pages
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Inspect document chunking."
-    )
+    parser = argparse.ArgumentParser(description="Inspect document chunking.")
 
     parser.add_argument(
         "pdf_path",
@@ -21,9 +19,7 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    pages = extract_pdf_pages(
-        args.pdf_path
-    )
+    pages = extract_pdf_pages(args.pdf_path)
 
     config = ChunkingConfig(
         max_chars=1200,
@@ -35,44 +31,26 @@ def main() -> None:
         config=config,
     )
 
-    lengths = [
-        len(chunk.text)
-        for chunk in chunks
-    ]
+    lengths = [len(chunk.text) for chunk in chunks]
 
     print(f"Pages: {len(pages)}")
     print(f"Chunks: {len(chunks)}")
 
     if lengths:
-        print(
-            f"Average chunk length: "
-            f"{mean(lengths):.1f}"
-        )
+        print(f"Average chunk length: {mean(lengths):.1f}")
 
-        print(
-            f"Smallest chunk: "
-            f"{min(lengths)}"
-        )
+        print(f"Smallest chunk: {min(lengths)}")
 
-        print(
-            f"Largest chunk: "
-            f"{max(lengths)}"
-        )
+        print(f"Largest chunk: {max(lengths)}")
 
     print()
 
     for chunk in chunks[:5]:
         print("=" * 80)
 
-        print(
-            f"Chunk: {chunk.chunk_index} | "
-            f"Page: {chunk.page_number} | "
-            f"Length: {len(chunk.text)}"
-        )
+        print(f"Chunk: {chunk.chunk_index} | Page: {chunk.page_number} | Length: {len(chunk.text)}")
 
-        print(
-            f"Chunk ID: {chunk.chunk_id}"
-        )
+        print(f"Chunk ID: {chunk.chunk_id}")
 
         print("-" * 80)
 

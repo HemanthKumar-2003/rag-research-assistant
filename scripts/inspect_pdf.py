@@ -5,9 +5,7 @@ from rag_assistant.ingestion import extract_pdf_pages
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Inspect extracted PDF text."
-    )
+    parser = argparse.ArgumentParser(description="Inspect extracted PDF text.")
 
     parser.add_argument(
         "pdf_path",
@@ -24,10 +22,7 @@ def main() -> None:
 
     for page in pages[:3]:
         print("=" * 80)
-        print(
-            f"Source: {page.source_name} | "
-            f"Page: {page.page_number}"
-        )
+        print(f"Source: {page.source_name} | Page: {page.page_number}")
         print("=" * 80)
         print(page.text[:1000])
         print()

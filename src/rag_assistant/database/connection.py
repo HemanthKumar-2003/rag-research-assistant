@@ -16,9 +16,7 @@ def get_database_url() -> str:
     database_url = os.getenv("DATABASE_URL")
 
     if not database_url:
-        raise RuntimeError(
-            "DATABASE_URL environment variable is not configured."
-        )
+        raise RuntimeError("DATABASE_URL environment variable is not configured.")
 
     return database_url
 
@@ -27,9 +25,7 @@ def get_database_url() -> str:
 def get_connection() -> Iterator[Connection]:
     """Open a PostgreSQL connection with pgvector support."""
 
-    with psycopg.connect(
-        get_database_url()
-    ) as connection:
+    with psycopg.connect(get_database_url()) as connection:
         register_vector(connection)
 
         yield connection

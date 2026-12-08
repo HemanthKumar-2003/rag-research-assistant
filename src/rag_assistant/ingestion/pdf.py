@@ -21,6 +21,7 @@ def generate_document_id(file_path: str | Path) -> str:
 
     return sha256.hexdigest()
 
+
 class PDFIngestionError(RuntimeError):
     """Base exception for PDF ingestion failures."""
 
@@ -32,7 +33,10 @@ class EncryptedPDFError(PDFIngestionError):
 class NoExtractableTextError(PDFIngestionError):
     """Raised when a PDF contains no extractable text."""
 
-def extract_pdf_pages(file_path: str | Path,) -> list[DocumentPage]:
+
+def extract_pdf_pages(
+    file_path: str | Path,
+) -> list[DocumentPage]:
     """Extract cleaned text from a PDF while preserving page metadata."""
 
     path = validate_pdf(file_path)
@@ -42,14 +46,10 @@ def extract_pdf_pages(file_path: str | Path,) -> list[DocumentPage]:
     try:
         reader = PdfReader(str(path), strict=False)
     except Exception as exc:
-        raise PDFIngestionError(
-            f"Unable to open PDF: {path.name}"
-        ) from exc
+        raise PDFIngestionError(f"Unable to open PDF: {path.name}") from exc
 
     if reader.is_encrypted:
-        raise EncryptedPDFError(
-            f"Encrypted PDFs are not currently supported: {path.name}"
-        )
+        raise EncryptedPDFError(f"Encrypted PDFs are not currently supported: {path.name}")
 
     pages: list[DocumentPage] = []
 
@@ -72,8 +72,7 @@ def extract_pdf_pages(file_path: str | Path,) -> list[DocumentPage]:
 
     if not any(page.text for page in pages):
         raise NoExtractableTextError(
-            f"No extractable text found in {path.name}. "
-            "The PDF may be scanned and require OCR."
+            f"No extractable text found in {path.name}. The PDF may be scanned and require OCR."
         )
 
     return pages
